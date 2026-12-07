@@ -5,6 +5,7 @@
 # define NO_FILE ""
 #include <dirent.h>
 #include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <pwd.h>
 #include <grp.h>
 #include <time.h>
@@ -23,6 +24,8 @@ typedef struct s_options
     int l;
     int t;
     int a;
+    int status;
+    int printed;
 
     char const **paths;
 
@@ -34,6 +37,16 @@ typedef struct s_entry
     char        *path;
     struct stat st;
 }   t_entry;
+
+typedef struct s_widths
+{
+    int nlink;
+    int user;
+    int group;
+    int size;
+    int major;
+    int minor;
+}   t_widths;
 
 /** UTILS */
 void	set_options(int c, t_options *opts);
@@ -48,14 +61,15 @@ void	entries_sort(t_list **entries, t_options *opts);
 
 /** DISPLAY */
 int		num_len(long n);
+void	put_long(long n);
 void	print_pad(int width, int len);
 void	print_permissions(unsigned int mode);
-void	get_max_widths(t_list *entries, int *max_nlink, int *max_size);
-void	print_entry(t_entry *e, t_options *opts, int max_nlink, int max_size);
+void	get_max_widths(t_list *entries, t_widths *w);
+void	print_entry(t_entry *e, t_options *opts, t_widths *w);
 
 /** LIST */
 void	print_entries(t_list *entries, t_options *opts);
-void	list_one_dir(const char *path, t_options *opts, int print_header);
+int		list_one_dir(const char *path, t_options *opts, int print_header);
 void	list_directories(t_options *opts);
 
 

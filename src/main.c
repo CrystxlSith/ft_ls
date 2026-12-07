@@ -7,5 +7,5 @@ int main(int argc, char const *argv[])
 	parseArgs(argc, argv, &opts);
 	list_directories(&opts);
 	free(opts.paths);
-	return (0);
+	return (opts.status);
 }

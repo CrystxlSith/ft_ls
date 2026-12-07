@@ -7,9 +7,13 @@ t_entry	*new_entry(const char *name, const char *dir_path) {
 
 	entry = malloc(sizeof(t_entry));
 	entry->name = ft_strdup(name);
-	full_path = ft_strjoin(dir_path, "/");
-	tmp = ft_strjoin(full_path, name);
-	free(full_path);
+	if (!dir_path)
+		tmp = ft_strdup(name);
+	else {
+		full_path = ft_strjoin(dir_path, "/");
+		tmp = ft_strjoin(full_path, name);
+		free(full_path);
+	}
 	entry->path = tmp;
 	lstat(tmp, &entry->st);
 	return (entry);

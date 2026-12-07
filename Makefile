@@ -21,7 +21,7 @@ DEP_DIR = dep/
 SRC_FILES = $(wildcard $(SRC_DIR)*.c)
 UTL_FILES = $(wildcard $(UTL_DIR)*.c)
 OBJ = $(SRC_FILES:$(SRC_DIR)%.c=$(OBJ_DIR)%.o) $(UTL_FILES:$(UTL_DIR)%.c=$(OBJ_DIR)%.o)
-DEP = $(OBJ:%.o=%.d)
+DEP = $(OBJ:$(OBJ_DIR)%.o=$(DEP_DIR)%.d)
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
@@ -75,4 +75,11 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+# ------------------------------------------------------------------------------
+# 									TESTS
+# ------------------------------------------------------------------------------
+
+test: all
+	@VALGRIND=$(VALGRIND) bash tests/run_tests.sh
+
+.PHONY: all clean fclean re test
